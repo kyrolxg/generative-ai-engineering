@@ -76,3 +76,70 @@ Observed results:
 ## Implementation Reference
 
 See main.py.
+
+## Context Management
+
+- Context includes instructions, prompts, conversation
+  history, retrieved documents and tool results.
+- Independent generate_content() requests do not
+  automatically retain conversation history.
+- Contextual information does not update model weights.
+- Unnecessary context can increase latency and cost.
+
+## Generation Parameters
+
+| Parameter | Purpose |
+|---|---|
+| temperature | Controls sampling distribution |
+| top_k | Limits eligible tokens by rank |
+| top_p | Limits eligible tokens by cumulative probability |
+| max_output_tokens | Limits generation token budget |
+
+Lower temperature does not eliminate hallucinations.
+Parameter availability depends on the model.
+
+## Gemini Generation Configuration
+
+Import:
+    from google.genai import types
+
+Configuration:
+    types.GenerateContentConfig(
+        temperature=0.5,
+        max_output_tokens=256
+    )
+
+Pass the configuration using the config argument
+of generate_content().
+
+## Response Finish Reasons
+
+- STOP: Normal stopping condition.
+- MAX_TOKENS: Generation budget exhausted.
+- SAFETY: Generation stopped for safety reasons.
+
+A successful API request does not guarantee
+a complete or usable response.
+
+## Engineering Takeaways
+
+- Model knowledge differs from supplied context.
+- LLM-generated information is not inherently factual.
+- Change one generation parameter at a time
+  when evaluating behavior.
+- Use provider-reported token consumption.
+- Validate model outputs before downstream use.
+
+## Implementation
+
+- main.py: Basic inference, tokens and latency.
+- playground.py: User-controlled generation parameters.
+
+## Pending Improvements
+
+- Input validation
+- API exception handling
+- Finish reason inspection
+- Conversation history management
+
+These will be implemented in subsequent applications.

@@ -22,3 +22,19 @@
 - [ ] Context windows
 - [ ] Temperature experiments
 - [ ] Microsoft Lesson 02
+
+## Supplementary LLM Foundations
+
+- [x] Neural networks and model training
+- [x] Weights, biases and parameters
+- [x] Embedding fundamentals
+- [x] Transformers and self-attention
+- [x] Query, Key and Value
+- [x] Transformer architectures
+- [x] Context windows and statelessness
+- [x] Generation parameters
+- [x] Configurable Gemini playground
+- [ ] Microsoft Lesson 02
+
+Status: Foundational module completed.
+Advanced implementation deferred to relevant projects.
